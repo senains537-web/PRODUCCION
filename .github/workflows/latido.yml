@@ -1,0 +1,16 @@
+name: Latido de la base de datos
+on:
+  schedule:
+    - cron: "41 11 * * *"   # todos los días, 6:41 a. m. en Colombia
+  workflow_dispatch:
+jobs:
+  latir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Llamar a Supabase
+        run: |
+          curl --fail --silent --show-error \
+            -X POST "https://blgqikireethzbhcqelv.supabase.co/rest/v1/rpc/latir" \
+            -H "apikey: sb_publishable_vCmxl7MPf4u53OQUbB-m6w_feTobmgu" \
+            -H "Content-Type: application/json" \
+            -d '{}'
